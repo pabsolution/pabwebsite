@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: pab-website
+    runtime: node
+    plan: free
+    buildCommand: pnpm install && pnpm build
+    startCommand: pnpm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=512
+    healthCheckPath: /
+    maxDeploy: 1
