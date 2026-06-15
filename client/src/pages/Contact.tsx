@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { Mail, Phone, MapPin, MessageSquare, Calendar, Send } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Mail, Phone, MapPin, MessageSquare, Send } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
 
@@ -8,9 +8,15 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     company: "",
     message: "",
   });
+
+  // Scroll to top on mount
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const [sending, setSending] = useState(false);
 
   const submitContactMutation = trpc.contact.submit.useMutation();
@@ -26,13 +32,14 @@ export default function Contact() {
       const result = await submitContactMutation.mutateAsync({
         name: formData.name,
         email: formData.email,
+        phone: formData.phone || undefined,
         company: formData.company || undefined,
         projectDetails: formData.message,
       });
       
       if (result.success) {
         toast.success("Message sent! We'll get back to you within 24 hours.");
-        setFormData({ name: "", email: "", company: "", message: "" });
+        setFormData({ name: "", email: "", phone: "", company: "", message: "" });
       } else {
         toast.error("Failed to send message. Please try again.");
       }
@@ -48,6 +55,110 @@ export default function Contact() {
     <div className="pt-20">
       <section className="py-20 md:py-32">
         <div className="container">
+          {/* Mobile: Form first */}
+          <div className="lg:hidden mb-12">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+            >
+              <form onSubmit={handleSubmit} className="glass-card p-6 md:p-8 space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-1.5">
+                      Name <span className="text-destructive">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full px-4 py-2.5 text-sm rounded-lg bg-input border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                      placeholder="John Smith"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-1.5">
+                      Email <span className="text-destructive">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full px-4 py-2.5 text-sm rounded-lg bg-input border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                      placeholder="john@company.co.uk"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-1.5">
+                      Phone <span className="text-destructive">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className="w-full px-4 py-2.5 text-sm rounded-lg bg-input border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                      placeholder="+44 7867 230157"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-1.5">
+                      Company
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      className="w-full px-4 py-2.5 text-sm rounded-lg bg-input border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                      placeholder="Company Ltd"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-1.5">
+                    Project Details <span className="text-destructive">*</span>
+                  </label>
+                  <textarea
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    rows={5}
+                    className="w-full px-4 py-2.5 text-sm rounded-lg bg-input border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
+                    placeholder="Tell us about your project, goals, and timeline..."
+                    required
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 transition-all duration-200 glow-blue-hover"
+                >
+                  {sending ? (
+                    "Sending..."
+                  ) : (
+                    <>
+                      Send Message
+                      <Send size={14} />
+                    </>
+                  )}
+                </button>
+
+                <p className="text-xs text-muted-foreground text-center">
+                  By submitting this form, you agree to our{" "}
+                  <a href="/privacy" className="text-primary hover:underline">Privacy Policy</a>.
+                  We'll respond within 24 hours.
+                </p>
+              </form>
+            </motion.div>
+          </div>
+
+          {/* Contact info section */}
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
             {/* Left: Info */}
             <motion.div
@@ -115,24 +226,15 @@ export default function Contact() {
                   <MessageSquare size={18} className="text-green-500" />
                   <span className="text-sm font-medium text-foreground">Chat on WhatsApp (+44 7867 230157)</span>
                 </a>
-                <a
-                  href="https://calendly.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 px-4 py-3 rounded-lg border border-border hover:bg-accent transition-colors"
-                >
-                  <Calendar size={18} className="text-primary" />
-                  <span className="text-sm font-medium text-foreground">Book a Call (Calendly)</span>
-                </a>
               </div>
             </motion.div>
 
-            {/* Right: Form */}
+            {/* Right: Form (Desktop only) */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="lg:col-span-3"
+              className="hidden lg:block lg:col-span-3"
             >
               <form onSubmit={handleSubmit} className="glass-card p-6 md:p-8 space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -167,6 +269,19 @@ export default function Contact() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-1.5">
+                      Phone <span className="text-destructive">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className="w-full px-4 py-2.5 text-sm rounded-lg bg-input border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                      placeholder="+44 7867 230157"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-1.5">
                       Company
                     </label>
                     <input
@@ -177,7 +292,6 @@ export default function Contact() {
                       placeholder="Company Ltd"
                     />
                   </div>
-
                 </div>
 
                 <div>

@@ -26,6 +26,7 @@ export const appRouter = router({
       .input(z.object({
         name: z.string().min(1),
         email: z.string().email(),
+        phone: z.string().optional(),
         company: z.string().optional(),
         projectDetails: z.string().optional(),
       }))
@@ -33,6 +34,7 @@ export const appRouter = router({
         const submission = await createContactSubmission({
           name: input.name,
           email: input.email,
+          phone: input.phone || null,
           company: input.company || null,
           projectDetails: input.projectDetails || null,
         });
@@ -42,6 +44,7 @@ export const appRouter = router({
           sendContactEmail({
             name: input.name,
             email: input.email,
+            phone: input.phone,
             company: input.company,
             projectDetails: input.projectDetails,
           }).catch(error => {

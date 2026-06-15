@@ -19,6 +19,7 @@ const TO_EMAIL = process.env.SMTP_TO || 'hello-pabsolutions@outlook.com';
 export async function sendContactEmail(data: {
   name: string;
   email: string;
+  phone?: string | null;
   company?: string | null;
   projectDetails?: string | null;
 }) {
@@ -29,6 +30,7 @@ New Contact Form Submission
 
 Name: ${data.name}
 Email: ${data.email}
+Phone: ${data.phone || 'N/A'}
 Company: ${data.company || 'N/A'}
 
 Project Details:
@@ -40,6 +42,7 @@ ${data.projectDetails || 'No details provided'}
         <div style="margin: 20px 0;">
           <p><strong>Name:</strong> ${data.name}</p>
           <p><strong>Email:</strong> <a href="mailto:${data.email}">${data.email}</a></p>
+          <p><strong>Phone:</strong> ${data.phone ? `<a href="tel:${data.phone}">${data.phone}</a>` : 'N/A'}</p>
           <p><strong>Company:</strong> ${data.company || 'N/A'}</p>
         </div>
         <div style="background: #f9fafb; padding: 15px; border-radius: 5px; margin-top: 20px;">
