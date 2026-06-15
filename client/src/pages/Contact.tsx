@@ -55,13 +55,90 @@ export default function Contact() {
     <div className="pt-20">
       <section className="py-20 md:py-32">
         <div className="container">
-          {/* Mobile: Form first */}
+          {/* Mobile: Contact Info First */}
           <div className="lg:hidden mb-12">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
             >
+              <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 rounded-full mb-4">
+                Contact Us
+              </span>
+              <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                Let's Build Something{" "}
+                <span className="text-gradient">Great</span>
+              </h1>
+              <p className="mt-4 text-base text-muted-foreground leading-relaxed">
+                Ready to start your project? Get in touch and we'll respond within
+                24 hours with a free consultation and quote.
+              </p>
+
+              {/* Interactive Contact Details */}
+              <div className="mt-8 space-y-4">
+                {/* Email Badge - Interactive */}
+                <a
+                  href="mailto:pabsolutions@outlook.com"
+                  className="flex items-start gap-3 p-4 rounded-lg bg-primary/10 hover:bg-primary/20 border border-primary/20 transition-all duration-200 cursor-pointer"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center shrink-0">
+                    <Mail size={16} className="text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-foreground">Email</p>
+                    <p className="text-sm text-muted-foreground">pabsolutions@outlook.com</p>
+                  </div>
+                </a>
+
+                {/* Phone Badge - Interactive */}
+                <a
+                  href="tel:07867230157"
+                  className="flex items-start gap-3 p-4 rounded-lg bg-primary/10 hover:bg-primary/20 border border-primary/20 transition-all duration-200 cursor-pointer"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center shrink-0">
+                    <Phone size={16} className="text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-foreground">Phone</p>
+                    <p className="text-sm text-muted-foreground">07867 230157</p>
+                  </div>
+                </a>
+
+                {/* Global Service */}
+                <div className="flex items-start gap-3 p-4 rounded-lg bg-primary/10 border border-primary/20">
+                  <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center shrink-0">
+                    <MapPin size={16} className="text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-foreground">Global Service</p>
+                    <p className="text-sm text-muted-foreground">Serving clients worldwide</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick actions */}
+              <div className="mt-8 space-y-3">
+                <a
+                  href="https://wa.me/447867230157"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 px-4 py-3 rounded-lg border border-border hover:bg-accent transition-colors"
+                >
+                  <MessageSquare size={18} className="text-green-500" />
+                  <span className="text-sm font-medium text-foreground">Chat on WhatsApp</span>
+                </a>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Form Section - Mobile */}
+          <div className="lg:hidden mb-12">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
+            >
+              <h2 className="text-2xl font-bold text-foreground mb-6">Send us a message</h2>
               <form onSubmit={handleSubmit} className="glass-card p-6 md:p-8 space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
@@ -158,8 +235,8 @@ export default function Contact() {
             </motion.div>
           </div>
 
-          {/* Contact info section */}
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
+          {/* Desktop: Contact info section */}
+          <div className="hidden lg:grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
             {/* Left: Info */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -180,29 +257,29 @@ export default function Contact() {
               </p>
 
               <div className="mt-8 space-y-5">
-                <div className="flex items-start gap-3">
+                <a href="mailto:pabsolutions@outlook.com" className="flex items-start gap-3 hover:opacity-80 transition-opacity">
                   <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                     <Mail size={16} className="text-primary" />
                   </div>
                   <div>
                     <p className="text-sm font-medium text-foreground">Email</p>
-                    <a href="mailto:pabsolutions@outlook.com" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    <p className="text-sm text-muted-foreground hover:text-primary transition-colors">
                       pabsolutions@outlook.com
-                    </a>
+                    </p>
                   </div>
-                </div>
+                </a>
 
-                <div className="flex items-start gap-3">
+                <a href="tel:07867230157" className="flex items-start gap-3 hover:opacity-80 transition-opacity">
                   <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                     <Phone size={16} className="text-primary" />
                   </div>
                   <div>
                     <p className="text-sm font-medium text-foreground">Phone</p>
-                    <a href="tel:07867230157" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    <p className="text-sm text-muted-foreground hover:text-primary transition-colors">
                       07867 230157
-                    </a>
+                    </p>
                   </div>
-                </div>
+                </a>
 
                 <div className="flex items-start gap-3">
                   <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
@@ -234,7 +311,7 @@ export default function Contact() {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="hidden lg:block lg:col-span-3"
+              className="lg:col-span-3"
             >
               <form onSubmit={handleSubmit} className="glass-card p-6 md:p-8 space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">

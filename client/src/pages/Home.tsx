@@ -12,6 +12,16 @@ import {
 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { useState, useEffect } from "react";
+import { Link } from "wouter";
+
+const handleScrollToForm = () => {
+  setTimeout(() => {
+    const formElement = document.querySelector('form');
+    if (formElement) {
+      formElement.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, 100);
+};
 
 /* ─── DESIGN: Liquid Glass / Glassmorphic Depth ─── 
    Deep navy-black base, frosted glass cards, electric blue accents,
@@ -77,7 +87,7 @@ function HeroSection() {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/contact" className="inline-flex">
+          <Link href="/contact" onClick={handleScrollToForm} className="inline-flex">
             <button className="px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all duration-200 glow-blue-hover flex items-center gap-2">
               Start Your Project <ArrowRight className="w-4 h-4" />
             </button>

@@ -19,6 +19,10 @@ const footerLinks = {
   ],
 };
 
+const handleScrollToTop = () => {
+  window.scrollTo(0, 0);
+};
+
 export default function Footer() {
   return (
     <footer className="border-t border-border/50 bg-card/50">
@@ -26,7 +30,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/" className="inline-block">
+            <Link href="/" onClick={handleScrollToTop} className="inline-block">
               <img
                 src="/images/pab-logo-premium.png"
                 alt="PAB - Passion Always Beyond"
@@ -82,6 +86,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
+                    onClick={handleScrollToTop}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {link.label}
@@ -99,6 +104,7 @@ export default function Footer() {
                 <li key={i}>
                   <Link
                     href={link.href}
+                    onClick={handleScrollToTop}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {link.label}
@@ -116,6 +122,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
+                    onClick={handleScrollToTop}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {link.label}
