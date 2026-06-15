@@ -11,7 +11,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 /* ─── DESIGN: Liquid Glass / Glassmorphic Depth ─── 
    Deep navy-black base, frosted glass cards, electric blue accents,

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
 import { ExternalLink } from "lucide-react";
@@ -48,6 +49,11 @@ const projects = [
 ];
 
 export default function Portfolio() {
+  // Scroll to top on mount
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div className="pt-20">
       <section className="py-20 md:py-32">
