@@ -3,6 +3,9 @@
   "name": "pabwebsite",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-12-28",
+  "build": {
+    "command": "pnpm build:pages"
+  },
   "assets": {
     "directory": "./dist/public",
     "binding": "ASSETS",
