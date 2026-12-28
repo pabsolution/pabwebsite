@@ -9,8 +9,8 @@ export const SEO_CONFIG = {
   og: {
     title: "PAB - Global IT Solutions",
     description: "Enterprise-grade software development and IT solutions for businesses worldwide",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663604783728/HWr7EdutJXT6XX6NiBNgut/pab-logo-premium.png",
-    url: "https://pabsolutionsite.vercel.app",
+    image: "https://pabsolutions.co.uk/images/og-image.jpg",
+    url: "https://pabsolutions.co.uk",
     type: "website",
   },
   
@@ -19,7 +19,7 @@ export const SEO_CONFIG = {
     card: "summary_large_image",
     title: "PAB - Global IT Solutions",
     description: "Enterprise-grade software development and IT solutions",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663604783728/HWr7EdutJXT6XX6NiBNgut/pab-logo-premium.png",
+    image: "https://pabsolutions.co.uk/images/og-image.jpg",
   },
   
   // Structured Data (Schema.org)
@@ -28,8 +28,8 @@ export const SEO_CONFIG = {
     "@type": "Organization",
     name: "PAB Solutions",
     description: "Global IT solutions provider specializing in EPoS software, booking systems, and custom development",
-    url: "https://pabsolutionsite.vercel.app",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663604783728/HWr7EdutJXT6XX6NiBNgut/pab-logo-premium.png",
+    url: "https://pabsolutions.co.uk",
+    logo: "https://pabsolutions.co.uk/images/pab-logo-premium.png",
     email: "hello-pabsolutions@outlook.com",
     telephone: "+44-7867-230157",
     address: {

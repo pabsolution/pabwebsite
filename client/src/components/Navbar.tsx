@@ -39,7 +39,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
           <img
-            src="/images/pab-logo-premium.png"
+            src="/images/pab-logo-premium.webp"
             alt="PAB - Passion Always Beyond"
             className="h-12 md:h-14 w-auto"
           />

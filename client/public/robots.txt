@@ -4,8 +4,4 @@ Disallow: /admin
 Disallow: /api
 Disallow: /.well-known
 
-# Crawl delay (in seconds)
-Crawl-delay: 1
-
-# Sitemaps
-Sitemap: https://pabsolutionsite.vercel.app/sitemap.xml
+Sitemap: https://pabsolutions.co.uk/sitemap.xml

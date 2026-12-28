@@ -8,6 +8,7 @@ import { registerStorageProxy } from "./storageProxy";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import { sendContactEmail } from "../email";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -36,6 +37,38 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   registerStorageProxy(app);
   registerOAuthRoutes(app);
+  app.post("/api/contact", async (req, res) => {
+    const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
+    const email = typeof req.body?.email === "string" ? req.body.email.trim() : "";
+    const phone = typeof req.body?.phone === "string" ? req.body.phone.trim() : "";
+    const company = typeof req.body?.company === "string" ? req.body.company.trim() : "";
+    const projectDetails =
+      typeof req.body?.projectDetails === "string"
+        ? req.body.projectDetails.trim()
+        : typeof req.body?.message === "string"
+          ? req.body.message.trim()
+          : "";
+
+    if (!name || !email || !projectDetails) {
+      res.status(400).json({ success: false, error: "Name, email, and project details are required." });
+      return;
+    }
+
+    const sent = await sendContactEmail({
+      name,
+      email,
+      phone: phone || null,
+      company: company || null,
+      projectDetails,
+    });
+
+    if (!sent) {
+      res.status(502).json({ success: false, error: "Failed to send message." });
+      return;
+    }
+
+    res.json({ success: true });
+  });
   // tRPC API
   app.use(
     "/api/trpc",

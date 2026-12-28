@@ -7,12 +7,10 @@ import {
   Cog,
   Globe,
   ArrowRight,
-  CheckCircle2,
   ChevronDown,
 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
-import { useState, useEffect } from "react";
-import { Link } from "wouter";
+import { useEffect } from "react";
 
 const handleScrollToForm = () => {
   setTimeout(() => {
@@ -28,8 +26,8 @@ const handleScrollToForm = () => {
    Plus Jakarta Sans headings, Inter body, smooth scroll animations
 */
 
-const HERO_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663604783728/HWr7EdutJXT6XX6NiBNgut/pab-hero-bg-N49WJFCGyJefKthnvw4yuv.webp";
-const CTA_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663604783728/HWr7EdutJXT6XX6NiBNgut/pab-cta-bg-PnSvovozgnuU6bBKwm2xHg.webp";
+const HERO_BG = "/images/pab-hero-bg.webp";
+const CTA_BG = "/images/pab-cta-bg.webp";
 
 const services = [
   { icon: Code2, title: "EPoS Software", desc: "Enterprise-grade point-of-sale systems for retail, hospitality, and service businesses. Real-time analytics and seamless integration." },
@@ -168,8 +166,17 @@ function ProcessSection() {
 
 function CTASection() {
   return (
-    <section className="py-20 md:py-32 bg-gradient-to-r from-primary/10 via-background to-primary/5">
-      <div className="container text-center">
+    <section className="relative py-20 md:py-32 overflow-hidden">
+      <div className="absolute inset-0 z-0">
+        <img
+          src={CTA_BG}
+          alt=""
+          className="w-full h-full object-cover opacity-40"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-background/80 to-primary/5" />
+      </div>
+      <div className="container relative z-10 text-center">
         <h2 className="text-4xl md:text-5xl font-bold mb-6">
           Ready to Transform Your Business?
         </h2>

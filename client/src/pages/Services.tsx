@@ -14,7 +14,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-const SERVICES_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663604783728/HWr7EdutJXT6XX6NiBNgut/pab-services-bg-3r3n67PHGRVCMFgBjRgArT.webp";
+const SERVICES_BG = "/images/pab-services-bg.webp";
 
 const services = [
   {

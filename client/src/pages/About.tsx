@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
 import { Target, Heart, Zap, Users } from "lucide-react";
 
-const ABOUT_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663604783728/HWr7EdutJXT6XX6NiBNgut/pab-about-visual-8gjFkTE6GBBXJ93GtTfC6u.webp";
+const ABOUT_IMG = "/images/pab-about-visual.webp";
 
 const values = [
   { icon: Target, title: "Passion", desc: "We pour genuine enthusiasm into every line of code and every client interaction." },
