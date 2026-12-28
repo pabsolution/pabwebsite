@@ -32,7 +32,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <Link href="/" onClick={handleScrollToTop} className="inline-block">
               <img
-                src="/images/pab-logo-premium.png"
+                src="/images/pab-logo-premium.webp"
                 alt="PAB - Passion Always Beyond"
                 className="h-12 w-auto"
               />

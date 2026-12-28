@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Mail, Phone, MapPin, MessageSquare, Send } from "lucide-react";
 import { toast } from "sonner";
-import { trpc } from "@/lib/trpc";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -19,8 +18,6 @@ export default function Contact() {
   }, []);
   const [sending, setSending] = useState(false);
 
-  const submitContactMutation = trpc.contact.submit.useMutation();
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
@@ -29,15 +26,22 @@ export default function Contact() {
     }
     setSending(true);
     try {
-      const result = await submitContactMutation.mutateAsync({
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone || undefined,
-        company: formData.company || undefined,
-        projectDetails: formData.message,
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone || undefined,
+          company: formData.company || undefined,
+          projectDetails: formData.message,
+        }),
       });
-      
-      if (result.success) {
+      const result = (await response.json().catch(() => null)) as
+        | { success?: boolean }
+        | null;
+
+      if (response.ok && result?.success) {
         toast.success("Message sent! We'll get back to you within 24 hours.");
         setFormData({ name: "", email: "", phone: "", company: "", message: "" });
       } else {
